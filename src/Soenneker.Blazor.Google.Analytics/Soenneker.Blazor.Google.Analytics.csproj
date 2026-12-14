@@ -49,7 +49,7 @@
 
     <ItemGroup>
         <PackageReference Include="Microsoft.Extensions.Logging" Version="11.0.1" />
-        <PackageReference Include="Soenneker.Blazor.Utils.ModuleImport" Version="11.0.1968" />
+        <PackageReference Include="Soenneker.Blazor.Utils.ModuleImport" Version="11.0.1969" />
     </ItemGroup>
     <ItemGroup>
         <PackageReference Include="Soenneker.Gen.Web.Minifier" Version="11.0.158" PrivateAssets="all" />
