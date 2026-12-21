@@ -12,14 +12,20 @@ function hasCommand(command, argument) {
 }
 
 function hasGoogleTagScript() {
-    return Array.from(document.scripts).some(script => {
-        if (!script.src) {
-            return false;
+    const scripts = document.scripts;
+    for (let i = 0; i < scripts.length; i++) {
+        const src = scripts[i].src;
+        if (!src) {
+            continue;
         }
 
-        const url = new URL(script.src, document.baseURI);
-        return url.hostname === "www.googletagmanager.com" && url.pathname === "/gtag/js";
-    });
+        const url = new URL(src, document.baseURI);
+        if (url.hostname === "www.googletagmanager.com" && url.pathname === "/gtag/js") {
+            return true;
+        }
+    }
+
+    return false;
 }
 
 function toConsentState(settings, includeWaitForUpdate) {
